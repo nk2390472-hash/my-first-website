@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installment Plan Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px #06ff40;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      font-size: 16px;
+      border: 1px solid #06ff40;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #06ff40;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .result {
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Installment Plan Calculator</h1>
+
+  <label for="price">Total Price ($):</label>
+  <input type="number" id="price" placeholder="Enter the total price" required>
+
+  <label for="months">Number of Months:</label>
+  <input type="number" id="months" placeholder="Enter the number of months" required>
+
+  <label for="interest">Interest Rate (% per year):</label>
+  <input type="number" id="interest" placeholder="Enter the interest rate" required>
+
+  <button onclick="calculateInstallment()">Calculate Monthly Payment</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateInstallment() {
+      // Get user inputs
+      const price = parseFloat(document.getElementById("price").value);
+      const months = parseInt(document.getElementById("months").value);
+      const interestRate = parseFloat(document.getElementById("interest").value);
+
+      // Basic validation
+      if (isNaN(price) || isNaN(months) || isNaN(interestRate) || price <= 0 || months <= 0 || interestRate < 0) {
+        document.getElementById("result").textContent = "Please enter valid numbers.";
+        return;
+      }
+
+      // Convert interest rate to monthly rate
+      const monthlyRate = interestRate / 100 / 12;
+
+      // Calculate the installment using the formula for loan with monthly compounding interest
+      let monthlyPayment;
+      if (monthlyRate === 0) {
+        monthlyPayment = price / months; 
+      } else {
+        const denominator = Math.pow(1 + monthlyRate, months) - 1;
+        monthlyPayment = (price * monthlyRate * Math.pow(1 + monthlyRate, months)) / denominator;
+      }
+
+      // Display the result
+      document.getElementById("result").textContent = `Your monthly payment: $${monthlyPayment.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>
